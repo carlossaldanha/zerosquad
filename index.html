@@ -303,6 +303,8 @@
   <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.6 5.4h14.8a1.8 1.8 0 0 1 1.8 1.8v8a1.8 1.8 0 0 1-1.8 1.8H9.4l-4.2 3.2v-3.2H4.6a1.8 1.8 0 0 1-1.8-1.8V7.2a1.8 1.8 0 0 1 1.8-1.8z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.6h3l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v3a1.8 1.8 0 0 1-2 1.8C11.4 19.6 4.4 12.6 4.4 5.6a1.8 1.8 0 0 1 1.8-2z"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10.6v2.8M8 7.4v9.2M12 4.6v14.8M16 8.4v7.2M20 11.2v1.6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 12a7.8 7.8 0 1 0 2.6-5.7"/><path d="M3.8 4.6v4.2h4.2"/><path d="M12 8v4.4l3 1.8"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 4.6l4 4L9.2 18.8l-5.2 1.2 1.2-5.2z"/><path d="M13.4 6.6l4 4"/></symbol>
 </defs></svg>
 
 <header class="site-head">
@@ -326,7 +328,7 @@
     <div class="wrap hero-inner">
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>P2P direto · sem servidor, sem conta</span>
       <h1 class="title">Zero<span class="zero">Squad</span></h1>
-      <p class="hero-sub">Tela, arquivos, chat de texto e voz indo direto de um PC para o outro. Sem servidor, sem abrir portas, sem conta em serviço nenhum.</p>
+      <p class="hero-sub">Tela, arquivos, chat com imagens e voz indo direto de um PC para o outro. Sem servidor, sem abrir portas, sem conta em serviço nenhum.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/carlossaldanha/zerosquad/releases/latest/download/ZeroSquad-windows-x64.zip">
           <svg aria-hidden="true"><use href="#i-dl"/></svg>Baixar para Windows
@@ -336,7 +338,7 @@
         </a>
       </div>
       <p class="hero-meta">
-        <b>Versão 0.2.0</b><span class="sep">·</span>Windows 10/11 64 bits<span class="sep">·</span>~151 MB<span class="sep">·</span>sem instalador
+        <b>Versão 0.3.0</b><span class="sep">·</span>Windows 10/11 64 bits<span class="sep">·</span>~151 MB<span class="sep">·</span>sem instalador
       </p>
     </div>
   </section>
@@ -395,9 +397,21 @@
 
         <article class="card b5">
           <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>
-          <h3>Chat de texto na lateral</h3>
-          <p>Painel fixo na direita com as mensagens da sala: autor, hora e rolagem. Enter envia, Shift+Enter quebra linha, e o rodapé mostra quantas mensagens novas chegaram com o painel fechado.</p>
-          <p class="note">Sem servidor de histórico: as mensagens vivem na sessão. Quem entra depois não recebe o que já passou — como um canal de rádio, não um mural.</p>
+          <h3>Chat com imagem, arquivo e link</h3>
+          <p>Painel fixo na direita: texto, imagem (colada ou arrastada), arquivo e link clicável. Enter envia, Shift+Enter quebra linha, e o rodapé mostra quantas mensagens novas chegaram.</p>
+          <p class="note">Anexo não baixa sozinho: fica no cartão, com o botão <b>Baixar</b> — e os bytes vêm de quem está na sala, não de uma nuvem.</p>
+        </article>
+
+        <article class="card b6">
+          <svg class="ico" aria-hidden="true"><use href="#i-history"/></svg>
+          <h3>Histórico que se sincroniza</h3>
+          <p>A conversa fica salva e converge entre todos. Quem entra depois recebe o que perdeu; quem já estava recebe o que o novato tinha de mais antigo — e tudo se reordena pela hora, sem duplicar mensagem.</p>
+        </article>
+
+        <article class="card b6">
+          <svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>
+          <h3>Editar e apagar para todos</h3>
+          <p>O autor corrige o texto depois de enviado (fica marcado como editado) e apaga a mensagem para a sala inteira. A exclusão vira marca d'água: o conteúdo sai, o registro fica — e não volta no próximo sync.</p>
         </article>
 
         <article class="card b4">
@@ -445,7 +459,7 @@
           </div>
           <div class="upd-vis" aria-hidden="true">
             <span class="ubar"><i></i></span>
-            <span>v0.2.0</span>
+            <span>v0.3.0</span>
           </div>
         </article>
       </div>
@@ -515,7 +529,7 @@
       <a href="https://github.com/carlossaldanha/zerosquad">GitHub</a>
       <a href="https://github.com/carlossaldanha/zerosquad/releases">Releases</a>
     </nav>
-    <p class="foot-legal">Windows 10/11 64 bits · versão 0.2.0 · sem instalador</p>
+    <p class="foot-legal">Windows 10/11 64 bits · versão 0.3.0 · sem instalador</p>
   </div>
 </footer>
 
