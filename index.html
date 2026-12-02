@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08090B">
+<title>ZeroSquad — tela, arquivos, chat e voz de PC para PC</title>
+<meta name="description" content="Compartilhe a tela, envie arquivos e converse por texto e voz direto de um PC para o outro. Sem servidor, sem abrir portas no roteador, sem conta. Aplicativo para Windows 10/11.">
+<meta property="og:title" content="ZeroSquad — tela, arquivos, chat e voz de PC para PC">
+<meta property="og:description" content="P2P direto: tela, arquivos, chat de texto e voz com cancelamento de ruído. Sem servidor, sem conta.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iIzBEMEYxMiIvPjxwYXRoIGQ9Ik01IDguNmgxM2ExLjYgMS42IDAgMCAxIDEuNiAxLjZ2N2ExLjYgMS42IDAgMCAxLTEuNiAxLjZIOS4ybC0zLjYgMi43VjE4LjhINS4xQTEuNiAxLjYgMCAwIDEgMy41IDE3LjJWMTBhMS42IDEuNiAwIDAgMSAxLjUtMS40eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRUNFRUYxIiBzdHJva2Utd2lkdGg9IjEuNiIvPjxyZWN0IHg9IjE0LjYiIHk9IjMuMiIgd2lkdGg9IjYuNCIgaGVpZ2h0PSI2LjQiIHJ4PSIyIiBmaWxsPSIjM0RFMEEwIi8+PC9zdmc+">
+<style>
+  :root{
+    --bg:#08090B; --card:#0D0F12; --card2:#111417; --inset:#060709;
+    --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.13);
+    --fg:#ECEEF1; --mut:#98A0AA; --mut2:#69707A;
+    --signal:#3DE0A0; --signalInk:#05150F;
+    --r:10px; --r-lg:14px;
+    --ease:cubic-bezier(.16,1,.3,1); --fast:120ms; --mid:200ms;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:inherit}
+  h1,h2,h3{margin:0;letter-spacing:-.02em}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .lbl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2)}
+  .ico{width:22px;height:22px;display:block;flex:0 0 auto}
+  .sprite{position:absolute;width:0;height:0;overflow:hidden}
+  .note{font-size:12px;color:var(--mut2);line-height:1.55}
+
+  /* ---------- botões ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    height:46px;padding:0 20px;border-radius:var(--r);
+    font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform var(--fast),background var(--fast),color var(--fast),border-color var(--fast);
+  }
+  .btn svg{width:17px;height:17px}
+  .btn:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+  .btn-primary{background:#FFF;color:#08090B;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,0,0,.55)}
+  .btn-primary:active{transform:translateY(0) scale(.99)}
+  .btn-secondary{background:transparent;color:var(--fg);border-color:var(--line2)}
+  .btn-secondary:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.24)}
+  .btn-secondary:active{transform:scale(.99)}
+
+  /* ---------- header ---------- */
+  .site-head{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .head-inner{display:flex;align-items:center;gap:14px;height:58px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo .mark{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--card2);border:1px solid var(--line2);color:var(--fg);
+  }
+  .logo .mark svg{width:18px;height:18px;display:block}
+  .logo b{font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .logo .app-tag{color:var(--mut2);font-weight:500;font-size:13px}
+  .top-nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+  .top-nav a{
+    color:var(--mut);text-decoration:none;font-size:13px;font-weight:500;
+    padding:8px 12px;border-radius:8px;transition:color var(--fast),background var(--fast);
+  }
+  .top-nav a:hover{color:var(--fg);background:rgba(255,255,255,.05)}
+  .top-nav a:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(90% 120% at 88% -30%, rgba(61,224,160,.05), transparent 60%),
+      radial-gradient(60% 90% at 0% 0%, rgba(255,255,255,.02), transparent 55%);
+  }
+  .hero-inner{position:relative;padding:78px 20px 60px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;height:30px;padding:0 13px 0 11px;
+    border-radius:999px;border:1px solid var(--line2);background:var(--card);
+    font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut);
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--signal);
+    box-shadow:0 0 0 3px rgba(61,224,160,.16);animation:pulse 2.6s var(--ease) infinite;
+  }
+  h1.title{
+    margin-top:20px;font-size:clamp(34px,6.4vw,58px);font-weight:700;
+    line-height:1.03;letter-spacing:-.035em;
+  }
+  h1.title .zero{color:var(--signal)}
+  .hero-sub{margin-top:20px;max-width:620px;font-size:clamp(15px,2.2vw,18px);color:var(--mut);line-height:1.62}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero-meta{margin-top:24px;font-size:12.5px;color:var(--mut2);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .hero-meta .sep{color:var(--line2)}
+  .hero-meta b{color:var(--mut);font-weight:500}
+
+  /* ---------- seções ---------- */
+  section.block{padding:66px 0;border-bottom:1px solid var(--line)}
+  .sec-head{max-width:680px;margin-bottom:30px}
+  .sec-head .lbl{display:block;margin-bottom:11px}
+  .sec-head h2{font-size:clamp(22px,3.4vw,29px);font-weight:700;line-height:1.16}
+  .sec-head p{margin-top:11px;color:var(--mut);font-size:15px}
+
+  /* ---------- spotlight ---------- */
+  .spot{
+    background:var(--inset);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:26px;display:grid;grid-template-columns:1.2fr auto;gap:26px 44px;align-items:center;
+  }
+  .spot .ico{color:var(--signal);margin-bottom:14px}
+  .spot h3{font-size:19px;font-weight:650}
+  .spot p{margin-top:9px;color:var(--mut);font-size:14px;max-width:460px;line-height:1.6}
+  .metric{display:flex;align-items:center;gap:20px;padding:6px 4px}
+  .mcol{display:flex;flex-direction:column;gap:3px;min-width:96px}
+  .mval{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .mval b{font-weight:700}
+  .mval.old{color:var(--mut2)}
+  .mval.new{color:var(--signal)}
+  .mcap{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2)}
+  .marrow{width:34px;height:34px;color:var(--line2);flex:0 0 auto}
+  .spot-note{grid-column:1/-1;font-size:12px;color:var(--mut2);border-top:1px solid var(--line);padding-top:14px}
+
+  /* ---------- grade de recursos ---------- */
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:22px;display:flex;flex-direction:column;gap:12px;
+    transition:border-color var(--mid),background var(--mid),transform var(--mid);
+  }
+  .card:hover{border-color:var(--line2);background:var(--card2);transform:translateY(-2px)}
+  .card .ico{color:var(--fg);transition:color var(--mid)}
+  .card:hover .ico{color:var(--signal)}
+  .card h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .card p{color:var(--mut);font-size:13.5px;line-height:1.6}
+  .b7{grid-column:span 7}
+  .b5{grid-column:span 5}
+  .b6{grid-column:span 6}
+  .b4{grid-column:span 4}
+  .b12{grid-column:span 12}
+  .dropzone{
+    margin-top:auto;border:1.5px dashed var(--line2);border-radius:var(--r);background:var(--inset);
+    display:flex;align-items:center;gap:12px;padding:16px 18px;color:var(--mut2);
+    font-size:12.5px;font-weight:500;
+  }
+  .dropzone svg{width:20px;height:20px;color:var(--mut)}
+  .upd{flex-direction:row;align-items:center;gap:24px;flex-wrap:wrap}
+  .upd-main{display:flex;gap:14px;align-items:flex-start;flex:1;min-width:260px}
+  .upd-main .ico{margin-top:1px}
+  .upd-vis{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .ubar{width:150px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .ubar i{display:block;height:100%;width:72%;border-radius:99px;background:var(--signal)}
+  .upd-vis span{font-size:11.5px;color:var(--mut2);font-variant-numeric:tabular-nums}
+
+  /* ---------- lista de camadas (voz) ---------- */
+  .layers{display:flex;flex-direction:column;gap:9px}
+  .layers li{display:flex;gap:10px;align-items:flex-start}
+  .layers .k{
+    flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+    background:var(--inset);border:1px solid var(--line2);color:var(--signal);
+    font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:1px;
+  }
+  .layers span{font-size:13px;color:var(--mut);line-height:1.55}
+  .layers b{color:var(--fg);font-weight:600}
+
+  /* ---------- imitação do painel do app ---------- */
+  .mock{
+    margin-top:auto;background:var(--inset);border:1px solid var(--line);border-radius:var(--r);
+    padding:14px;display:flex;flex-direction:column;gap:11px;
+  }
+  .mock .row{display:flex;align-items:center;gap:9px}
+  .mock .cap{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);flex:0 0 auto;min-width:56px}
+  .mock .opts{display:flex;gap:3px;background:var(--bg);border:1px solid var(--line);padding:3px;border-radius:8px;flex:1}
+  .mock .opt{flex:1;height:24px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;font-weight:550;color:var(--mut2)}
+  .mock .opt.on{background:var(--card2);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .mock .people{display:flex;flex-direction:column;gap:3px}
+  .mock .p{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px}
+  .mock .p b{font-size:12px;font-weight:550;flex:1;color:var(--fg)}
+  .mock .spk{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--line2);flex:0 0 auto}
+  .mock .spk.on{border-color:var(--signal);background:rgba(61,224,160,.3);box-shadow:0 0 0 3px rgba(61,224,160,.15)}
+  .mock .bars{display:flex;align-items:flex-end;gap:2px;height:14px;flex:0 0 auto}
+  .mock .bars i{width:2.5px;background:var(--line2);border-radius:2px}
+  .mock .p.on .bars i{background:var(--signal)}
+  .mock .bars i:nth-child(1){height:35%}
+  .mock .bars i:nth-child(2){height:65%}
+  .mock .bars i:nth-child(3){height:100%}
+  .mock .bars i:nth-child(4){height:55%}
+  .mock .vol{width:54px;height:4px;border-radius:3px;background:rgba(255,255,255,.1);position:relative;flex:0 0 auto}
+  .mock .vol i{position:absolute;inset:0 auto 0 0;width:70%;border-radius:3px;background:var(--signal)}
+
+  /* ---------- como funciona ---------- */
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .step .n{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--inset);border:1px solid var(--line2);color:var(--signal);
+    font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:16px;
+  }
+  .step h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .step p{margin-top:9px;color:var(--mut);font-size:13.5px;line-height:1.6}
+
+  /* ---------- requisitos ---------- */
+  .req{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .req div{background:var(--inset);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+  .req h3{font-size:13.5px;font-weight:600}
+  .req p{margin-top:7px;color:var(--mut);font-size:13px;line-height:1.6}
+
+  /* ---------- rodapé ---------- */
+  .site-foot{border-top:1px solid var(--line);background:var(--inset);padding:34px 0}
+  .foot-inner{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:10px}
+  .foot-brand .mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line2);color:var(--fg)}
+  .foot-brand .mark svg{width:17px;height:17px}
+  .foot-brand b{font-size:13.5px;font-weight:600}
+  .foot-brand small{display:block;color:var(--mut2);font-size:12px;font-weight:400}
+  .foot-links{display:flex;gap:6px;flex-wrap:wrap}
+  .foot-links a{
+    color:var(--mut);text-decoration:none;font-size:13px;font-weight:500;
+    padding:8px 12px;border-radius:8px;transition:color var(--fast),background var(--fast);
+  }
+  .foot-links a:hover{color:var(--fg);background:rgba(255,255,255,.05)}
+  .foot-links a:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+  .foot-legal{width:100%;border-top:1px solid var(--line);margin-top:8px;padding-top:18px;color:var(--mut2);font-size:12.5px}
+
+  /* ---------- movimento ---------- */
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,224,160,.22)}70%{box-shadow:0 0 0 7px rgba(61,224,160,0)}100%{box-shadow:0 0 0 0 rgba(61,224,160,0)}}
+  @keyframes eq{0%,100%{height:30%}50%{height:100%}}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .stagger>*{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .stagger.in>*{opacity:1;transform:none}
+  .stagger.in>*:nth-child(1){transition-delay:0ms}
+  .stagger.in>*:nth-child(2){transition-delay:60ms}
+  .stagger.in>*:nth-child(3){transition-delay:120ms}
+  .stagger.in>*:nth-child(4){transition-delay:180ms}
+  .stagger.in>*:nth-child(5){transition-delay:240ms}
+  .stagger.in>*:nth-child(6){transition-delay:300ms}
+  .stagger.in>*:nth-child(7){transition-delay:360ms}
+  .stagger.in>*:nth-child(8){transition-delay:420ms}
+  .mock .p.on .bars i{animation:eq 1.1s ease-in-out infinite}
+  .mock .p.on .bars i:nth-child(2){animation-delay:.12s}
+  .mock .p.on .bars i:nth-child(3){animation-delay:.24s}
+  .mock .p.on .bars i:nth-child(4){animation-delay:.36s}
+
+  /* ---------- responsivo ---------- */
+  @media (max-width:900px){
+    .spot{grid-template-columns:1fr;gap:22px}
+    .metric{gap:16px}
+    .how-grid,.req{grid-template-columns:1fr}
+    .b7,.b5,.b6{grid-column:span 12}
+    .b4{grid-column:span 6}
+  }
+  @media (max-width:640px){
+    .logo .app-tag{display:none}
+    .top-nav a{padding:8px 9px}
+    .hero-inner{padding:60px 20px 48px}
+    section.block{padding:52px 0}
+    .b4{grid-column:span 12}
+    h1.title{letter-spacing:-.03em}
+    .mval{font-size:34px}
+    .upd-vis .ubar{width:110px}
+  }
+  @media (max-width:400px){
+    .wrap{padding:0 15px}
+    .hero-inner{padding:48px 15px 42px}
+    .btn{height:44px;padding:0 16px;font-size:14px}
+    .card{padding:18px}
+    .metric{gap:12px}
+    .mcol{min-width:80px}
+    .mval{font-size:30px}
+    .top-nav a{padding:7px 7px;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .reveal,.stagger>*{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-brand" viewBox="0 0 24 24">
+    <rect x="3" y="3.2" width="10.4" height="8.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <rect x="12.4" y="12.2" width="8.6" height="8.6" rx="2.6" fill="var(--signal)"/>
+    <path d="M9.6 12.1c.7 1.5 2 2.4 3.6 2.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13.4 2.8L4.6 13.6h6.2l-.6 7.6 8.8-10.8h-6.2z"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.6" y="6.4" width="13.4" height="11" rx="2"/><path d="M19.4 3.6v12.8"/><path d="M6.2 10.2h6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.4H4.4V9M15 4.4h4.6V9M15 19.6h4.6V15M9 19.6H4.4V15"/></symbol>
+  <symbol id="i-record" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.4V5.2M6.6 10.4L12 5l5.4 5.4"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3.4" stroke-dasharray="3.4 2.8"/><path d="M12 7.4v6.6"/><path d="M8.9 11l3.1 3.1L15.1 11"/></symbol>
+  <symbol id="i-nosrv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c-2.5 2.3-2.5 14.5 0 16.8M12 3.6c2.5 2.3 2.5 14.5 0 16.8"/><path d="M6.4 5.6l11.2 12.8"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6v11.2M7.4 10.2 12 14.8l4.6-4.6"/><path d="M5 19.4h14"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19.4c-4 1.2-4-2.1-5.6-2.6m11.2 5v-3.1a2.7 2.7 0 0 0-.7-2.1c2.4-.3 4.9-1.2 4.9-5.4a4.2 4.2 0 0 0-1.2-2.9 3.9 3.9 0 0 0-.1-2.9s-.9-.3-3 .1a10.3 10.3 0 0 0-5.4 0c-2.1-.4-3-.1-3-.1a3.9 3.9 0 0 0-.1 2.9A4.2 4.2 0 0 0 5.4 9c0 4.2 2.5 5.1 4.9 5.4a2.7 2.7 0 0 0-.7 2.1v3.6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.6 5.4h14.8a1.8 1.8 0 0 1 1.8 1.8v8a1.8 1.8 0 0 1-1.8 1.8H9.4l-4.2 3.2v-3.2H4.6a1.8 1.8 0 0 1-1.8-1.8V7.2a1.8 1.8 0 0 1 1.8-1.8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.6h3l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v3a1.8 1.8 0 0 1-2 1.8C11.4 19.6 4.4 12.6 4.4 5.6a1.8 1.8 0 0 1 1.8-2z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10.6v2.8M8 7.4v9.2M12 4.6v14.8M16 8.4v7.2M20 11.2v1.6"/></symbol>
+</defs></svg>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="ZeroSquad — início">
+      <span class="mark"><svg aria-hidden="true"><use href="#i-brand"/></svg></span>
+      <b>ZeroSquad</b>
+      <span class="app-tag">· Windows</span>
+    </a>
+    <nav class="top-nav" aria-label="Navegação principal">
+      <a href="#recursos">Recursos</a>
+      <a href="#como">Como funciona</a>
+      <a href="https://github.com/carlossaldanha/zerosquad">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>P2P direto · sem servidor, sem conta</span>
+      <h1 class="title">Zero<span class="zero">Squad</span></h1>
+      <p class="hero-sub">Tela, arquivos, chat de texto e voz indo direto de um PC para o outro. Sem servidor, sem abrir portas, sem conta em serviço nenhum.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/carlossaldanha/zerosquad/releases/latest/download/ZeroSquad-windows-x64.zip">
+          <svg aria-hidden="true"><use href="#i-dl"/></svg>Baixar para Windows
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/carlossaldanha/zerosquad">
+          <svg aria-hidden="true"><use href="#i-gh"/></svg>Ver no GitHub
+        </a>
+      </div>
+      <p class="hero-meta">
+        <b>Versão 0.2.0</b><span class="sep">·</span>Windows 10/11 64 bits<span class="sep">·</span>~151 MB<span class="sep">·</span>sem instalador
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ RECURSOS ============ -->
+  <section class="block" id="recursos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="lbl">Recursos</span>
+        <h2>Uma sala, quatro coisas acontecendo ao mesmo tempo</h2>
+        <p>Abra o aplicativo nos dois PCs, digite o mesmo código e a conexão é direta. Tela, arquivos, chat e voz passam pelo mesmo canal — cada um no seu ritmo.</p>
+      </div>
+
+      <article class="spot reveal" aria-labelledby="spot-h">
+        <div class="spot-txt">
+          <svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>
+          <h3 id="spot-h">H.264 no encoder de hardware</h3>
+          <p>O vídeo é codificado na GPU do seu PC, não na CPU. Onde a codificação por software engasgava, agora a imagem roda lisa — inclusive em telas ultrawide.</p>
+        </div>
+        <div class="metric" role="img" aria-label="Passou de 3 para 21 frames por segundo numa tela de 3440 por 1440">
+          <div class="mcol">
+            <span class="mval old"><b>3</b> fps</span>
+            <span class="mcap">antes · software</span>
+          </div>
+          <svg class="marrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.2 6.2 19 12l-5.8 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="mcol">
+            <span class="mval new"><b>21</b> fps</span>
+            <span class="mcap">agora · H.264 no hardware</span>
+          </div>
+        </div>
+        <p class="spot-note">Medido numa tela 3440×1440: de 3 fps para 21 fps com a codificação no encoder de hardware.</p>
+      </article>
+
+      <div class="bento stagger reveal" style="margin-top:12px">
+        <article class="card b7">
+          <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+          <h3>Chat de voz com cancelamento de ruído</h3>
+          <p>Fale com o squad pelo mesmo canal P2P, sem Discord aberto do lado. O áudio vai em um stream separado da tela, então dá para transmitir e conversar ao mesmo tempo.</p>
+          <ul class="layers">
+            <li><span class="k">1</span><span><b>Eco, ruído contínuo e ganho automático</b> pelo próprio WebRTC — a mesma base que o Discord usa.</span></li>
+            <li><span class="k">2</span><span><b>Filtro de graves e porta de ruído</b> por cima: é o que corta teclado, mouse, respiração e ventilador. Quatro níveis, ajustáveis ao vivo.</span></li>
+            <li><span class="k">3</span><span><b>Volume individual</b> por participante, microfone com um toque e ensurdecer com outro.</span></li>
+          </ul>
+          <div class="mock" aria-hidden="true">
+            <div class="row">
+              <span class="cap">Ruído</span>
+              <span class="opts"><span class="opt">Desligado</span><span class="opt">Leve</span><span class="opt on">Médio</span><span class="opt">Forte</span></span>
+            </div>
+            <div class="people">
+              <div class="p on"><span class="spk on"></span><b>Carlos</b><span class="bars"><i></i><i></i><i></i><i></i></span></div>
+              <div class="p"><span class="spk"></span><b>Matheus</b><span class="vol"><i></i></span></div>
+            </div>
+          </div>
+          <p class="note">O áudio vai pelo mesmo caminho da tela (WebRTC P2P, sem TURN). Em rede muito restritiva — NAT simétrico sem UPnP — pode não conectar; nesse caso a tela também não passa.</p>
+        </article>
+
+        <article class="card b5">
+          <svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>
+          <h3>Chat de texto na lateral</h3>
+          <p>Painel fixo na direita com as mensagens da sala: autor, hora e rolagem. Enter envia, Shift+Enter quebra linha, e o rodapé mostra quantas mensagens novas chegaram com o painel fechado.</p>
+          <p class="note">Sem servidor de histórico: as mensagens vivem na sessão. Quem entra depois não recebe o que já passou — como um canal de rádio, não um mural.</p>
+        </article>
+
+        <article class="card b4">
+          <svg class="ico" aria-hidden="true"><use href="#i-window"/></svg>
+          <h3>Tela inteira ou só uma janela</h3>
+          <p>Compartilhe o monitor completo ou apenas uma janela específica — útil para mostrar só um jogo, um slide ou um programa.</p>
+        </article>
+
+        <article class="card b4">
+          <svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg>
+          <h3>Recebe em tela cheia com zoom no ponteiro</h3>
+          <p>Quem assiste pode abrir em tela cheia e dar zoom com a roda do mouse. A imagem amplia ancorada no ponto do ponteiro.</p>
+        </article>
+
+        <article class="card b4">
+          <svg class="ico" aria-hidden="true"><use href="#i-record"/></svg>
+          <h3>Gravação da sessão</h3>
+          <p>Grave a sua transmissão, uma janela, uma área marcada com o mouse ou o quadro de alguém. O vídeo fica salvo no seu computador.</p>
+        </article>
+
+        <article class="card b6">
+          <svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg>
+          <h3>Arquivos por arrastar e soltar</h3>
+          <p>Arraste um arquivo ou uma pasta para a janela e escolha quem recebe. Os bytes vão pelo mesmo canal P2P da tela, sem passar por nuvem.</p>
+          <div class="dropzone" aria-hidden="true">
+            <svg><use href="#i-drop"/></svg>
+            <span>Solte os arquivos aqui</span>
+          </div>
+        </article>
+
+        <article class="card b6">
+          <svg class="ico" aria-hidden="true"><use href="#i-nosrv"/></svg>
+          <h3>Sem servidor e sem abrir portas</h3>
+          <p>Tela, arquivos, texto e voz vão de um computador ao outro direto (WebRTC). Você não abre porta no roteador nem depende de um servidor para conversar.</p>
+          <p class="note">Só o “aperto de mão” inicial passa por um relay público de sinalização. O conteúdo não.</p>
+        </article>
+
+        <article class="card b12 upd">
+          <div class="upd-main">
+            <svg class="ico" aria-hidden="true"><use href="#i-update"/></svg>
+            <div>
+              <h3>Atualização dentro do próprio aplicativo</h3>
+              <p>Quando sai uma versão nova, o próprio app baixa, substitui a pasta atual e reabre sozinho. Sem baixar nada de novo nem reinstalar.</p>
+            </div>
+          </div>
+          <div class="upd-vis" aria-hidden="true">
+            <span class="ubar"><i></i></span>
+            <span>v0.2.0</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section class="block" id="como">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="lbl">Como funciona</span>
+        <h2>Três passos, uma vez só</h2>
+        <p>Não há cadastro nem painel de configuração. É abrir, digitar o mesmo código e pronto.</p>
+      </div>
+      <div class="how-grid stagger reveal">
+        <article class="step">
+          <span class="n">01</span>
+          <h3>Baixe e abra nos dois PCs</h3>
+          <p>O mesmo arquivo nos dois computadores. Não precisa instalar nada — só extrair e abrir.</p>
+        </article>
+        <article class="step">
+          <span class="n">02</span>
+          <h3>Digite o código da sala uma vez</h3>
+          <p>Use o mesmo código nos dois lados. Ele fica salvo, então nas próximas vezes é só abrir.</p>
+        </article>
+        <article class="step">
+          <span class="n">03</span>
+          <h3>Comece a transmitir e a conversar</h3>
+          <p>Compartilhe a tela, arraste arquivos, escreva no chat da direita e clique em <b>Entrar na voz</b>. Tudo chega sozinho no outro PC.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REQUISITOS ============ -->
+  <section class="block" id="requisitos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="lbl">Antes de baixar</span>
+        <h2>O que você precisa ter</h2>
+      </div>
+      <div class="req stagger reveal">
+        <div>
+          <h3>Windows 10 ou 11, 64 bits</h3>
+          <p>Roda direto da pasta extraída. Sem instalador, sem permissão de administrador.</p>
+        </div>
+        <div>
+          <h3>Microfone e fones, para a voz</h3>
+          <p>Qualquer microfone serve. Fone evita que o som da caixa volte pelo microfone.</p>
+        </div>
+        <div>
+          <h3>Uma rede que deixe os PCs se verem</h3>
+          <p>Funciona na mesma rede doméstica e pela internet na maioria dos casos. Redes corporativas muito fechadas podem bloquear o P2P.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="mark"><svg aria-hidden="true"><use href="#i-brand"/></svg></span>
+      <span><b>ZeroSquad</b><small>Tela, arquivos, chat e voz entre PCs</small></span>
+    </div>
+    <nav class="foot-links" aria-label="Links do projeto">
+      <a href="https://github.com/carlossaldanha/zerosquad">GitHub</a>
+      <a href="https://github.com/carlossaldanha/zerosquad/releases">Releases</a>
+    </nav>
+    <p class="foot-legal">Windows 10/11 64 bits · versão 0.2.0 · sem instalador</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
