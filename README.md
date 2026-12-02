@@ -51,6 +51,8 @@ página de download.
 - Windows 10/11 64 bits. Não há versão para macOS/Linux.
 - O histórico guarda as últimas 800 mensagens em cada participante; anexos não
   entram no histórico (só o descritor), ficam em `%APPDATA%\ZeroSquad\anexos\`.
+- Não há limite de tamanho para enviar ou baixar anexo. Imagem acima de 128 MB não
+  abre na tela (memória do renderer): o app oferece baixar o arquivo.
 - Um anexo só pode ser baixado se **alguém na sala** ainda tiver os bytes (quem
   enviou, ou quem já baixou). Se todos que tinham saírem, o cartão avisa que está
   indisponível.
@@ -63,8 +65,10 @@ página de download.
 
 ## Versão
 
-**0.3.0** — chat com imagens, anexos sob demanda, histórico sincronizado, edição e
-exclusão para todos.
-A [0.2.0](https://github.com/carlossaldanha/zerosquad/releases/tag/v0.2.0) trouxe o
-chat de texto e a voz; a [0.1.0](https://github.com/carlossaldanha/zerosquad/releases/tag/v0.1.0)
+**0.3.1** — anexo do chat sem limite de tamanho (o envio vai em blocos lidos do
+disco) e transferência interrompida não vira arquivo truncado.
+A [0.3.0](https://github.com/carlossaldanha/zerosquad/releases/tag/v0.3.0) trouxe
+imagens, anexos sob demanda, histórico sincronizado, edição e exclusão; a
+[0.2.0](https://github.com/carlossaldanha/zerosquad/releases/tag/v0.2.0) o chat de
+texto e a voz; a [0.1.0](https://github.com/carlossaldanha/zerosquad/releases/tag/v0.1.0)
 era só a base P2P (tela, arquivos, gravação).
